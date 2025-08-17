@@ -1,3 +1,17 @@
+Cypress.Commands.add('loginUI', (email, password) => {
+  cy.get('#email').clear().type(email);
+  cy.get('#password').clear().type(password);
+  cy.get('.btn').click();
+});
+
+
+
+
+
+
+
+
+
 // ***********************************************
 // This example commands.js shows you how to
 // create various custom commands and overwrite

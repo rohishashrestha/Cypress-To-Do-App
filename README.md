@@ -6,7 +6,7 @@ This repository contains Cypress tests created for the To Do App Automation Test
 ## Installation
 1. Clone the repository
    ```bash
-   git clone https://git.bajratechnologies.com/j-25-06/j-25-06-qa/rohisha-shrestha/cypress.git
+   git clone https://git.bajratechnologies.com/j-25-06/j-25-06-qa/rohisha-shrestha/cypress-to_do_assignment.git
    ```
 2. Navigate into the project folder
    ```bash
