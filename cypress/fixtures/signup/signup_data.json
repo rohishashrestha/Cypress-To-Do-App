@@ -1,0 +1,13 @@
+{
+  "validUsers": [
+    { "name": "rohisha", "dob": "2000-01-01", "countryCode": "Nep +977", "phone": "1234567890", "email": "newuser1@gmail.com", "gender": "female" },
+    { "name": "Nobita Nobi", "dob": "1995-05-15", "countryCode": "+966", "phone": "0987654321", "email": "newuser2@gmail.com", "gender": "male" }
+  ],
+   "invalidUsers": [
+    { "name": "Test User1", "dob": "2000-01-01", "countryCode": "Nep +977", "phone": "12345", "email": "invalidemail.com", "gender": "male" },
+    { "name": "Test User2", "dob": "1999-12-12", "countryCode": "+966", "phone": "abcdefghij", "email": "useratexample.com", "gender": "female" },
+    { "name": "Test User3", "dob": "2026-03-03", "countryCode": "+555", "phone": "123456789012", "email": "user@@example.com", "gender": "others" },
+    { "name": "Test User3", "dob": "1998-03-03", "countryCode": "+555", "phone": "123456789012", "email": "user@@example.com", "gender": "others" }
+  ],
+  "countryCodes": ["Nep +977", "+966", "+555", "+444"]
+}
