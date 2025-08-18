@@ -36,39 +36,56 @@ Cypress.Commands.add('requestPasswordReset', (email) => {
   cy.get('.btn').contains('Send').click();
 });
 
+//login with session
+Cypress.Commands.add('loginWithSession', () => {
+  cy.session('admin-session', () => {
+    cy.visit('/'); // visit login page
+    cy.get('#email').type(Cypress.env('validemail'));
+    cy.get('#password').type(Cypress.env('validpassword'));
+    cy.get('.btn').click();
+    cy.window().its('localStorage.token').should('exist');
+  });
+});
+
+// login with API session
+Cypress.Commands.add('loginWithApiSession', () => {
+  cy.request({
+    method: 'POST',
+    url: '/api/login',
+    body: {
+      email: Cypress.env('validemail'),
+      password: Cypress.env('validpassword')
+    }
+  }).then((response) => {
+    expect(response.status).to.eq(200);
+    expect(response.body).to.have.property('token');
+// wait until token appears in localStorage
+    window.localStorage.setItem('token', response.body.token);
+    cy.visit('/'); 
+  });
+});
+
+// Create Task Command
+Cypress.Commands.add('createTask', (taskObject) => {
+  cy.get('button').contains('Create new task').click();
+  cy.get('input[placeholder="Enter task name"]').type(taskObject.title);
+  cy.get('mat-select[formcontrolname="list"]').click({ force: true });
+  cy.get('mat-option').contains(taskObject.list).click();
+  cy.get('mat-select[formcontrolname="priority"]').click({ force: true });
+  cy.get('mat-option').contains(taskObject.priority).click();
+  cy.get('input[placeholder="Choose date and time"]').type(taskObject.dueDate);
+  cy.get('button').contains('Add Task').should('not.be.disabled').click();
+});
 
 
 
+// create new list 
+Cypress.Commands.add('createList', (listName) => {
+  cy.get('button').contains('Create new list').click();
+  cy.get('input[placeholder="Enter list name"]').type(listName).blur();
+  cy.wait(500);
+  cy.get('button').contains('Add List').click();
+});
 
 
 
-
-
-
-
-
-// ***********************************************
-// This example commands.js shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
