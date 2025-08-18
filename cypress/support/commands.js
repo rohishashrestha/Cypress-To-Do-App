@@ -17,6 +17,26 @@ Cypress.Commands.add('fillSignupForm', (name, dob, countryCode, phone, email, ge
   cy.get('#email').clear().type(email).blur();
 });
 
+// set password
+Cypress.Commands.add('fillPasswordForm', (password, confirmPassword) => {
+  cy.get('#password').clear().type(password);
+  cy.get('#confirmpassword').clear().type(confirmPassword);
+});
+
+// Navigate to Forgot Password page
+Cypress.Commands.add('visitForgotPassword', () => {
+  cy.visit('/');
+  cy.get('span.forgot-password').click();
+  cy.url().should('include', '/forgot-password');
+});
+
+// Request Password Reset
+Cypress.Commands.add('requestPasswordReset', (email) => {
+  cy.get('#email').clear().type(email);
+  cy.get('.btn').contains('Send').click();
+});
+
+
 
 
 
