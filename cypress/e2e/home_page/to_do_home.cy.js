@@ -1,3 +1,5 @@
+import { createTask, createList } from '../../support/utils/home_page_utils/home_page';
+
 describe('ToDo App Home Page Tests', () => {
   let homePageData;
 
@@ -11,7 +13,6 @@ describe('ToDo App Home Page Tests', () => {
 //session for login 
   beforeEach(() => {
     cy.loginWithSession();
-    // cy.loginWithApiSession();
     cy.visit('/');
   });
 
@@ -28,7 +29,7 @@ describe('ToDo App Home Page Tests', () => {
       initialCount = parseInt(text.trim());
     });
 
-    cy.createTask(homePageData.tasks.today);
+    createTask(homePageData.tasks.today);
 
     // Verify for today's task that it appears in the list
     cy.get('.task-header')
@@ -50,7 +51,7 @@ describe('ToDo App Home Page Tests', () => {
       initialCount = parseInt(text.trim());
     });
 
-    cy.createTask(homePageData.tasks.upcoming);
+    createTask(homePageData.tasks.upcoming);
 
     cy.get('.data-count').eq(1).invoke('text').then((newText) => {
       const newCount = parseInt(newText.trim());
@@ -60,7 +61,7 @@ describe('ToDo App Home Page Tests', () => {
 
   it('should create lists and verify their presence one after another', () => {
     homePageData.lists.forEach((list) => {
-     cy.createList(list.name);
+     createList(list.name);
      cy.wait(1000);
      cy.get('.list-names-container').should('contain', list.name);
     });

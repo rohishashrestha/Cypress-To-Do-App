@@ -1,3 +1,5 @@
+import { visitForgotPassword, requestPasswordReset } from '../../support/utils/forget_password_utils/forget_password';
+
 describe('Forgot Password Page Tests', () => {
   let forgetData;
 
@@ -8,7 +10,7 @@ describe('Forgot Password Page Tests', () => {
   });
 
   beforeEach(() => {
-    cy.visitForgotPassword();
+    visitForgotPassword();
   });
 
    // Empty email validation
@@ -28,20 +30,20 @@ describe('Forgot Password Page Tests', () => {
   // Unregistered email validation
   // Doesnot shows the error for unregistered email
   it('should show error for unregistered email', () => {
-    cy.requestPasswordReset(forgetData.unregisteredEmail);
+    requestPasswordReset(forgetData.unregisteredEmail);
     cy.contains('Email not found').should('be.visible');
   });
 
   // Valid email flow
   it('should show success modal when valid email is submitted', () => {
-    cy.requestPasswordReset(Cypress.env('validemail'));
+    requestPasswordReset(Cypress.env('validemail'));
     cy.contains('Email has been sent!').should('be.visible');
     cy.contains('Please check your inbox').should('be.visible');
   });
 
   // Navigation back to login
   it('should navigate back to login page after email is sent', () => {
-    cy.requestPasswordReset(Cypress.env('validemail'));
+    requestPasswordReset(Cypress.env('validemail'));
     cy.get('.mat-focus-indicator').click(); 
     cy.url().should('include', '/login');
   });

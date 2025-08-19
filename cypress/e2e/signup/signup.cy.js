@@ -1,3 +1,5 @@
+import { fillSignupForm } from '../../support/utils/signup_utils/signup';
+
 describe('Signup Page Tests', () => {
   let signupData;
 
@@ -51,7 +53,7 @@ it('should allow changing gender', () => {
 // invalid inputs
   it('should show errors for invalid phone and email', () => {
   signupData.invalidUsers.forEach(user => {
-    cy.fillSignupForm(user);
+    fillSignupForm(user);
     // for email
     cy.contains('Invalid Pattern').should('be.visible');
     // for phone
@@ -72,7 +74,7 @@ it('should allow changing gender', () => {
 // valid inputs 
   it('should enable Next button and should redirect to set password page', () => {
   signupData.validUsers.forEach(user => {
-    cy.fillSignupForm(user);
+    fillSignupForm(user);
     cy.get('.btn').should('not.be.disabled');
     cy.get('.btn').click();
     cy.contains('Welcome To TODO App').should('be.visible');

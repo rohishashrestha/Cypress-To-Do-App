@@ -1,3 +1,6 @@
+import { fillSignupForm } from '../../support/utils/signup_utils/signup';
+import { fillPasswordForm } from '../../support/utils/signup_utils/set_password';
+
 describe('Set Password Page Tests', () => {
   let passwordData;
 
@@ -12,7 +15,7 @@ describe('Set Password Page Tests', () => {
     cy.get('.create-account').click();
     cy.get('form.container-signup-form').should('be.visible');
     const user = passwordData.validUsers[0];
-      cy.fillSignupForm(user);
+      fillSignupForm(user);
       cy.get('.btn').should('not.be.disabled');
       cy.get('.btn').click();
       cy.url().should('include', '/set-password');
@@ -21,7 +24,7 @@ describe('Set Password Page Tests', () => {
   // invalid passwords 
   it('should show validation messages for invalid passwords', () => {
     passwordData.invalidPasswords.forEach(user => {
-      cy.fillPasswordForm(user.password, user.confirmPassword);
+      fillPasswordForm(user.password, user.confirmPassword);
       user.errors.forEach(err => {
         cy.contains(err).should('be.visible');
         cy.get('.btn').should('be.disabled');
@@ -32,21 +35,25 @@ describe('Set Password Page Tests', () => {
   // valid password
 
   it('should fill the password form with valid inputs', () => {
-    cy.fillPasswordForm(Cypress.env('password'), Cypress.env('confirmPassword'));
+    fillPasswordForm(Cypress.env('password'), Cypress.env('confirmPassword'));
   });
 
   it('should toggle show password', () => {
+    fillPasswordForm(Cypress.env('password'), Cypress.env('confirmPassword'));
     cy.get('#password').should('have.attr', 'type', 'password');
     cy.get('#password').parent().find('.right-icon').click({ force: true });
     cy.get('#password').should('have.attr', 'type', 'text');
   });
 
   it('should toggle hide password', () => {
+    fillPasswordForm(Cypress.env('password'), Cypress.env('confirmPassword'));
+    cy.get('#password').parent().find('.right-icon').click({ force: true });
     cy.get('#password').parent().find('.right-icon').click({ force: true });
     cy.get('#password').should('have.attr', 'type', 'password');
   });
 
   it('should submit the form and show success message', () => {
+    fillPasswordForm(Cypress.env('password'), Cypress.env('confirmPassword'));
     cy.get('.btn').should('not.be.disabled').click();
     cy.get('#toast-container')
       .should('be.visible')
