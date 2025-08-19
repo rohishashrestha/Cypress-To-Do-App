@@ -77,8 +77,8 @@ Cypress.Commands.add('loginByAPI', () => {
   cy.session([email, password], () => {
     //Get login page to extract CSRF token
     cy.request('https://erptest.bajratechnologies.com/web/login').then((resp) => {
-      const tokenMatch = /csrf_token:\s*"([^"]+)"/.exec(resp.body);
-      const csrfToken = tokenMatch ? tokenMatch[1] : null;
+      const token = /csrf_token:\s*"([^"]+)"/.exec(resp.body);
+      const csrfToken = token ? token[1] : null;
 
       expect(csrfToken, 'CSRF token should exist').to.not.be.null;
 
