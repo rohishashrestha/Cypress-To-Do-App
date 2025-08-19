@@ -38,9 +38,15 @@ let taskId;
   it('should update a task', () => {
   cy.updateTask().then((result) => {
     expect(result).to.be.true;
+   });
   });
-});
 
+  it('should delete a task', () => {
+  const taskIdToDelete = 669; 
+  cy.deleteTask(taskIdToDelete).then((result) => {
+    expect(result).to.be.true; 
+   });
+  });
 
 });
 

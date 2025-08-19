@@ -246,3 +246,39 @@ Cypress.Commands.add('updateTask', () => {
     return resp.body.result;
   });
 });
+
+// DELETE
+Cypress.Commands.add('deleteTask', (taskId) => {
+  return cy.request({
+    method: 'POST',
+    url: '/web/dataset/call_kw/todo.task/delete_task',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'XMLHttpRequest'
+    },
+    body: {
+      jsonrpc: "2.0",
+      method: "call",
+      params: {
+        args: [
+          taskId  
+        ],
+        model: "todo.task",
+        method: "delete_task",
+        kwargs: {
+          context: {
+            lang: "en_US",
+            tz: "Europe/Brussels",
+            uid: 2,
+            allowed_company_ids: [1]
+          }
+        }
+      },
+      id: 110527412  
+    }
+  }).then((resp) => {
+    expect(resp.status).to.eq(200);
+    expect(resp.body.result).to.eq(true);
+    return resp.body.result;
+  });
+});
