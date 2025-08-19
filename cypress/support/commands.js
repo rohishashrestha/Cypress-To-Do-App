@@ -78,7 +78,6 @@ Cypress.Commands.add('createTask', (taskObject) => {
 });
 
 
-
 // create new list 
 Cypress.Commands.add('createList', (listName) => {
   cy.get('button').contains('Create new list').click();
@@ -88,4 +87,33 @@ Cypress.Commands.add('createList', (listName) => {
 });
 
 
+// login with api with session
+Cypress.Commands.add('loginByAPI', () => {
+  const email = Cypress.env('userEmail');
+  const password = Cypress.env('userPassword');
 
+  cy.session([email, password], () => {
+    //Get login page to extract CSRF token
+    cy.request('/web/login').then((resp) => {
+      const tokenMatch = /csrf_token:\s*"([^"]+)"/.exec(resp.body);
+      const csrfToken = tokenMatch ? tokenMatch[1] : null;
+
+      expect(csrfToken, 'CSRF token should exist').to.not.be.null;
+
+      //Submit login form
+      cy.request({
+        method: 'POST',
+        url: '/web/login',
+        form: true,
+        body: {
+          csrf_token: csrfToken,
+          login: email,
+          password: password,
+          redirect: '/'
+        }
+      }).then((response) => {
+        expect([200, 303]).to.include(response.status);
+      });
+    });
+  });
+});

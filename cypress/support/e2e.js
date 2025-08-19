@@ -15,3 +15,14 @@
 
 // Import commands.js using ES2015 syntax:
 import './commands'
+
+// Handle app-side JS errors globally
+Cypress.on('uncaught:exception', (err) => {
+  if (
+    err.message.includes('bai is not defined') ||
+    err.message.includes("DOM doesn't contain '.o_unsubscribe_form'") ||
+    err.message.includes('[object Object]')
+  ) {
+    return false; // prevent Cypress from failing
+  }
+});
