@@ -69,7 +69,7 @@ Cypress.Commands.add('createList', (listName) => {
 });
 
 
-// login with api with session
+// login with api with session for erptest
 Cypress.Commands.add('loginByAPI', () => {
   const email = Cypress.env('userEmail');
   const password = Cypress.env('userPassword');
@@ -97,5 +97,77 @@ Cypress.Commands.add('loginByAPI', () => {
         expect([200, 303]).to.include(response.status);
       });
     });
+  });
+});
+
+
+// login with api with session for local To Do app
+Cypress.Commands.add('localAPI', () => {
+  const email = Cypress.env('validEmail');
+  const password = Cypress.env('validPassword');
+
+  cy.session([email, password], () => {
+    //Get login page to extract CSRF token
+    cy.request('/web/login').then((resp) => {
+      const token = /csrf_token:\s*"([^"]+)"/.exec(resp.body);
+      const csrfToken = token ? token[1] : null;
+
+      expect(csrfToken, 'CSRF token should exist').to.not.be.null;
+
+      //Submit login form
+      cy.request({
+        method: 'POST',
+        url: '/web/login',
+        form: true,
+        body: {
+          csrf_token: csrfToken,
+          login: email,
+          password: password,
+          redirect: '/'
+        }
+      }).then((response) => {
+        expect([200, 303]).to.include(response.status);
+      });
+    });
+  });
+});
+
+// CREATE
+Cypress.Commands.add('createTask', () => {
+  return cy.request({
+    method: 'POST',
+    url: '/web/dataset/call_kw/todo.task/create_task',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'XMLHttpRequest'
+    },
+    body: {
+  "jsonrpc": "2.0",
+  "method": "call",
+  "params": {
+    "args": [
+      "Cypress Task",
+      "569",
+      "3",
+      "08/20/2025 11:46 AM"
+    ],
+    "model": "todo.task",
+    "method": "create_task",
+    "kwargs": {
+      "context": {
+        "lang": "en_US",
+        "tz": "Europe/Brussels",
+        "uid": 2,
+        "allowed_company_ids": [
+          1
+        ]
+      }
+    }
+  },
+  "id": 532395325
+}
+  }).then((resp) => {
+    expect(resp.status).to.eq(200);
+    return resp.body.result; 
   });
 });

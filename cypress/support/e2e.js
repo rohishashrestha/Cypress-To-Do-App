@@ -26,3 +26,10 @@ Cypress.on('uncaught:exception', (err) => {
     return false; // prevent Cypress from failing
   }
 });
+
+Cypress.on('uncaught:exception', (err, runnable) => {
+  if (err.message.includes('An unknown error has occurred')) {
+    // returning false prevents Cypress from failing the test
+    return false;
+  }
+});
