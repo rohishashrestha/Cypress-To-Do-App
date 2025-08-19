@@ -47,24 +47,6 @@ Cypress.Commands.add('loginWithSession', () => {
   });
 });
 
-// login with API session
-Cypress.Commands.add('loginWithApiSession', () => {
-  cy.request({
-    method: 'POST',
-    url: '/api/login',
-    body: {
-      email: Cypress.env('validemail'),
-      password: Cypress.env('validpassword')
-    }
-  }).then((response) => {
-    expect(response.status).to.eq(200);
-    expect(response.body).to.have.property('token');
-// wait until token appears in localStorage
-    window.localStorage.setItem('token', response.body.token);
-    cy.visit('/'); 
-  });
-});
-
 // Create Task Command
 Cypress.Commands.add('createTask', (taskObject) => {
   cy.get('button').contains('Create new task').click();
