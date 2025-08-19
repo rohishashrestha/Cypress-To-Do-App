@@ -1,4 +1,14 @@
 {
+  "validationMessages": {
+    "usernameRequired": "Username is required",
+    "genderRequired": "Gender is required",
+    "dobRequired": "Date of Birth is required",
+    "phoneRequired": "Phone is required",
+    "emailRequired": "Email is required",
+    "invalidEmail": "Please enter a valid email",
+    "invalidPhone": "Please enter a valid phone number",
+    "futureDob": "Date of Birth cannot be in the future"
+  },
   "validUsers": [
     { "name": "shizuka", "dob": "2000-01-01", "countryCode": "Nep +977", "phone": "1234567890", "email": "newuser1@gmail.com", "gender": "female" },
     { "name": "Nobita Nobi", "dob": "1995-05-15", "countryCode": "+966", "phone": "0987654321", "email": "newuser2@gmail.com", "gender": "male" }

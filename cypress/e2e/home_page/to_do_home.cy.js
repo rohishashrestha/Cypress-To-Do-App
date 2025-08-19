@@ -2,7 +2,6 @@ describe('ToDo App Home Page Tests', () => {
   let homePageData;
 
   before(() => {
-    cy.log('--- Home Page Tests Start ---');
     cy.fixture('home_page/to_do_data.json').then((data) => {
       homePageData = data;
     });
@@ -15,15 +14,6 @@ describe('ToDo App Home Page Tests', () => {
     // cy.loginWithApiSession();
     cy.visit('/');
   });
-
-  afterEach(() => {
-    cy.log('--- Test Case Finished ---');
-  });
-
-  after(() => {
-    cy.log('--- Home Page Tests End ---');
-  });
-
 
   it('should display the correct page title', () => {
     cy.title().should('eq', homePageData.pageTitle);

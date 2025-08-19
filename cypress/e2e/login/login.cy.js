@@ -1,7 +1,6 @@
 describe('Hosted ToDo App Login Tests', () => {
   let loginData;
   before(() => {
-    cy.log('--- Login Tests Start ---');
     cy.fixture('login/login_data').then((data) => {
     loginData = data;
     });
@@ -9,14 +8,6 @@ describe('Hosted ToDo App Login Tests', () => {
 
   beforeEach(() => {
     cy.visit('/');
-  });
-
-  afterEach(() => {
-    cy.log('--- Test Case Finished ---');
-  });
-
-  after(() => {
-    cy.log('--- Login Tests End ---');
   });
 
   it('should keep login button disabled when both fields are empty', () => {

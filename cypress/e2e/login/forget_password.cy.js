@@ -11,14 +11,6 @@ describe('Forgot Password Page Tests', () => {
     cy.visitForgotPassword();
   });
 
-  afterEach(() => {
-    cy.log('--- Test Case Finished ---');
-  });
-
-  after(() => {
-    cy.log('--- Forgot Password Tests End ---');
-  });
-
    // Empty email validation
   it('should show error when email is empty', () => {
     cy.get('#email').clear().blur();

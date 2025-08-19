@@ -13,30 +13,24 @@ describe('Signup Page Tests', () => {
     cy.get('form.container-signup-form').should('be.visible');
   });
 
-  afterEach(() => {
-    cy.log('--- Test Case Finished ---');
-  });
-
-  after(() => {
-    cy.log('--- Signup Tests End ---');
-  });
-
 // Empty field validation
-  it('should show required errors when all fields are empty', () => {
-    cy.get('#username').clear();
-    cy.get('input[name="gender"]').each(($el) => {
-        cy.wrap($el).should('not.be.checked');
-        });
-    cy.get('#dob').clear();
-    cy.get('#phone').clear();
-    cy.get('#email').clear().blur();
-    cy.get('.btn').should('be.disabled');
-    cy.contains('Username is required').should('be.visible');
-    // cy.contains('Gender is required').should('be.visible');
-    cy.contains('Date of Birth is required').should('be.visible');
-    cy.contains('Phone is required').should('be.visible');
-    cy.contains('Email is required').should('be.visible');
+it('should show required errors when all fields are empty', () => {
+  const messages = signupData.validationMessages;
+  cy.get('#username').clear();
+  cy.get('input[name="gender"]').each(($el) => {
+    cy.wrap($el).should('not.be.checked');
   });
+  cy.get('#dob').clear();
+  cy.get('#phone').clear();
+  cy.get('#email').clear().blur();
+  cy.get('.btn').should('be.disabled');
+  cy.contains(messages.usernameRequired).should('be.visible');
+  // cy.contains(messages.genderRequired).should('be.visible');
+  cy.contains(messages.dobRequired).should('be.visible');
+  cy.contains(messages.phoneRequired).should('be.visible');
+  cy.contains(messages.emailRequired).should('be.visible');
+});
+
 
 // Gender validation 
 it('should allow changing gender', () => {

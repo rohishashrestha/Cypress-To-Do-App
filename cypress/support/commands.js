@@ -49,14 +49,16 @@ Cypress.Commands.add('loginWithSession', () => {
 
 // Create Task Command
 Cypress.Commands.add('createTask', (taskObject) => {
-  cy.get('button').contains('Create new task').click();
+  cy.contains('button', 'Create new task').click();
+  // cy.get('button').contains('Create new task').click();
   cy.get('input[placeholder="Enter task name"]').type(taskObject.title);
   cy.get('mat-select[formcontrolname="list"]').click({ force: true });
   cy.get('mat-option').contains(taskObject.list).click();
   cy.get('mat-select[formcontrolname="priority"]').click({ force: true });
   cy.get('mat-option').contains(taskObject.priority).click();
   cy.get('input[placeholder="Choose date and time"]').type(taskObject.dueDate);
-  cy.get('button').contains('Add Task').should('not.be.disabled').click();
+  // cy.get('button').contains('Add Task').should('not.be.disabled').click();
+  cy.contains('button', 'Add Task').should('not.be.disabled').click();
 });
 
 
@@ -153,16 +155,7 @@ Cypress.Commands.add('createTask', () => {
     ],
     "model": "todo.task",
     "method": "create_task",
-    "kwargs": {
-      "context": {
-        "lang": "en_US",
-        "tz": "Europe/Brussels",
-        "uid": 2,
-        "allowed_company_ids": [
-          1
-        ]
-      }
-    }
+    "kwargs": {}
   },
   "id": 532395325
 }
@@ -189,14 +182,7 @@ Cypress.Commands.add('getTaskCount', () => {
         "args": [],
         "model": "todo.task",
         "method": "get_count_task",
-        "kwargs": {
-          "context": {
-            "lang": "en_US",
-            "tz": "Europe/Brussels",
-            "uid": 2,
-            "allowed_company_ids": [1]
-          }
-        }
+        "kwargs": {}
       },
       "id": 589941861
     }
@@ -223,20 +209,11 @@ Cypress.Commands.add('updateTask', () => {
       "Cypress Task",
       "569",
       "3",
-      "08/22/2025 11:46 AM"
+      "08/24/2025 11:46 AM"
     ],
     "model": "todo.task",
     "method": "update_tasks",
-    "kwargs": {
-      "context": {
-        "lang": "en_US",
-        "tz": "Europe/Brussels",
-        "uid": 2,
-        "allowed_company_ids": [
-          1
-        ]
-      }
-    }
+    "kwargs": {}
   },
   "id": 548636287
 }
@@ -265,14 +242,7 @@ Cypress.Commands.add('deleteTask', (taskId) => {
         ],
         model: "todo.task",
         method: "delete_task",
-        kwargs: {
-          context: {
-            lang: "en_US",
-            tz: "Europe/Brussels",
-            uid: 2,
-            allowed_company_ids: [1]
-          }
-        }
+        kwargs: {}
       },
       id: 110527412  
     }
