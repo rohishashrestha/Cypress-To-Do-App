@@ -26,5 +26,21 @@ let taskId;
     });
   });
 
+  it('should fetch task counts successfully', () => {
+    cy.getTaskCount().then((counts) => {
+      cy.log('Task counts:', counts);
+      expect(counts).to.have.property('today_task_count');
+      expect(counts).to.have.property('upcoming_task_count');
+      expect(counts).to.have.property('overdue_task_count');
+    });
+  });
+
+  it('should update a task', () => {
+  cy.updateTask().then((result) => {
+    expect(result).to.be.true;
+  });
+});
+
+
 });
 

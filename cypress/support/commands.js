@@ -132,7 +132,7 @@ Cypress.Commands.add('localAPI', () => {
   });
 });
 
-// CREATE
+// CREATE task
 Cypress.Commands.add('createTask', () => {
   return cy.request({
     method: 'POST',
@@ -169,5 +169,80 @@ Cypress.Commands.add('createTask', () => {
   }).then((resp) => {
     expect(resp.status).to.eq(200);
     return resp.body.result; 
+  });
+});
+
+// READ - get_count_tasks
+// oodo uses post for getting data
+Cypress.Commands.add('getTaskCount', () => {
+  return cy.request({
+    method: 'POST',
+    url: '/web/dataset/call_kw/todo.task/get_count_task',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'XMLHttpRequest'
+    },
+    body: {
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "args": [],
+        "model": "todo.task",
+        "method": "get_count_task",
+        "kwargs": {
+          "context": {
+            "lang": "en_US",
+            "tz": "Europe/Brussels",
+            "uid": 2,
+            "allowed_company_ids": [1]
+          }
+        }
+      },
+      "id": 589941861
+    }
+  }).then((resp) => {
+    expect(resp.status).to.eq(200);
+    return resp.body.result;  
+  });
+});
+ 
+// UPDATE
+Cypress.Commands.add('updateTask', () => {
+  return cy.request({
+    method: 'POST',
+    url: '/web/dataset/call_kw/todo.task/update_tasks',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'XMLHttpRequest'
+    },
+    body: {
+  "jsonrpc": "2.0",
+  "method": "call",
+  "params": {
+    "args": [
+      "Cypress Task",
+      "569",
+      "3",
+      "08/22/2025 11:46 AM"
+    ],
+    "model": "todo.task",
+    "method": "update_tasks",
+    "kwargs": {
+      "context": {
+        "lang": "en_US",
+        "tz": "Europe/Brussels",
+        "uid": 2,
+        "allowed_company_ids": [
+          1
+        ]
+      }
+    }
+  },
+  "id": 548636287
+}
+  }).then((resp) => {
+    expect(resp.status).to.eq(200);
+    expect(resp.body.result).to.eq(true);
+    return resp.body.result;
   });
 });
