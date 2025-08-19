@@ -42,7 +42,7 @@ let taskId;
   });
 
   it('should delete a task', () => {
-  const taskIdToDelete = 669; 
+  const taskIdToDelete = 679; 
   cy.deleteTask(taskIdToDelete).then((result) => {
     expect(result).to.be.true; 
    });

@@ -6,16 +6,17 @@ Cypress.Commands.add('loginUI', (email, password) => {
 });
 
 // signup commands
-Cypress.Commands.add('fillSignupForm', (name, dob, countryCode, phone, email, gender='male') => {
-  cy.get('#username').clear().type(name);
+Cypress.Commands.add('fillSignupForm', (user) => {
+  cy.get('#username').clear().type(user.name);
   cy.get('.gender-option').within(() => {
-    cy.get(`input[name="gender"][value="${gender}"]`).check({ force: true });
+    cy.get(`input[name="gender"][value="${user.gender || 'male'}"]`).check({ force: true });
   });
-  cy.get('#dob').clear().type(dob);
-  cy.get('.phone-field select').select(countryCode);
-  cy.get('#phone').clear().type(phone);
-  cy.get('#email').clear().type(email).blur();
+  cy.get('#dob').clear().type(user.dob);
+  cy.get('.phone-field select').select(user.countryCode);
+  cy.get('#phone').clear().type(user.phone);
+  cy.get('#email').clear().type(user.email).blur();
 });
+
 
 // set password
 Cypress.Commands.add('fillPasswordForm', (password, confirmPassword) => {

@@ -50,40 +50,41 @@ it('should allow changing gender', () => {
 
 // invalid inputs
   it('should show errors for invalid phone and email', () => {
-    signupData.invalidUsers.forEach(user => {
-    cy.fillSignupForm(user.name, user.dob, user.countryCode, user.phone, user.email, user.gender);
-
-    //for email
+  signupData.invalidUsers.forEach(user => {
+    cy.fillSignupForm(user);
+    // for email
     cy.contains('Invalid Pattern').should('be.visible');
-    //for phone
+    // for phone
     cy.get('form.container-signup-form').within(() => {
       if (user.phone.length !== 10 || /\D/.test(user.phone)) {
         cy.contains('Please enter a valid phone number').should('be.visible');
       }
     // for future dates
     const today = new Date().toISOString().split('T')[0];
-     if (user.dob > today) {
-      cy.get('.btn').should('be.disabled');
-     }
+      if (user.dob > today) {
+        cy.get('.btn').should('be.disabled');
+      }
     });
-    });
+   });
   });
+
 
 // valid inputs 
   it('should enable Next button and should redirect to set password page', () => {
-    signupData.validUsers.forEach(user => {
-      cy.fillSignupForm(user.name, user.dob, user.countryCode, user.phone, user.email, user.gender);
-      cy.get('.btn').should('not.be.disabled');
-      cy.get('.btn').click();
-      cy.contains('Welcome To TODO App').should('be.visible');
-      cy.get('p.container-password-info').should('be.visible');
+  signupData.validUsers.forEach(user => {
+    cy.fillSignupForm(user);
+    cy.get('.btn').should('not.be.disabled');
+    cy.get('.btn').click();
+    cy.contains('Welcome To TODO App').should('be.visible');
+    cy.get('p.container-password-info').should('be.visible');
 
-      // Reset page for next valid user
-      cy.visit('/');
-      cy.get('.create-account').click();
-      cy.get('form.container-signup-form').should('be.visible');
-    });
+    // Reset page for next valid user
+    cy.visit('/');
+    cy.get('.create-account').click();
+    cy.get('form.container-signup-form').should('be.visible');
+   });
   });
+
 
   // navigation to login page
   it('should navigate to login page', () => {

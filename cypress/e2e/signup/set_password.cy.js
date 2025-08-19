@@ -11,8 +11,8 @@ describe('Set Password Page Tests', () => {
     cy.visit('/');
     cy.get('.create-account').click();
     cy.get('form.container-signup-form').should('be.visible');
-    const user = passwordData.validUsers;
-      cy.fillSignupForm(user.name, user.dob, user.countryCode, user.phone, user.email, user.gender);
+    const user = passwordData.validUsers[0];
+      cy.fillSignupForm(user);
       cy.get('.btn').should('not.be.disabled');
       cy.get('.btn').click();
       cy.url().should('include', '/set-password');
@@ -30,7 +30,7 @@ describe('Set Password Page Tests', () => {
   });
 
   // valid password
-  
+
   it('should fill the password form with valid inputs', () => {
     cy.fillPasswordForm(Cypress.env('password'), Cypress.env('confirmPassword'));
   });
