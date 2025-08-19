@@ -2,7 +2,7 @@ describe('Login with API using cy.session', () => {
 
   beforeEach(() => {
     cy.loginByAPI(); 
-    cy.visit('/web');
+    cy.visit('https://erptest.bajratechnologies.com/web');
   });
 
   it('should land on the dashboard after successful login', () => {

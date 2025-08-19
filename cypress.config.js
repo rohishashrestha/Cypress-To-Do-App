@@ -11,8 +11,7 @@ module.exports = defineConfig({
 
   e2e: {
     // baseUrl: 'http://192.168.88.52:8070/web#action=150&cids=1&menu_id=107', // To Do Web App Local
-    // baseUrl: 'https://61efe41b61d5000008577c36--fervent-einstein-405a63.netlify.app/', // To Do Web App Hosted
-    baseUrl: "https://erptest.bajratechnologies.com",
+    baseUrl: 'https://61efe41b61d5000008577c36--fervent-einstein-405a63.netlify.app/', // To Do Web App Hosted
     screenshotOnRunFailure: true,  // Take screenshots on test failure
     video: true,  // Record videos of test runs
 

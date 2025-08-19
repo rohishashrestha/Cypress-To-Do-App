@@ -94,7 +94,7 @@ Cypress.Commands.add('loginByAPI', () => {
 
   cy.session([email, password], () => {
     //Get login page to extract CSRF token
-    cy.request('/web/login').then((resp) => {
+    cy.request('https://erptest.bajratechnologies.com/web/login').then((resp) => {
       const tokenMatch = /csrf_token:\s*"([^"]+)"/.exec(resp.body);
       const csrfToken = tokenMatch ? tokenMatch[1] : null;
 
@@ -103,7 +103,7 @@ Cypress.Commands.add('loginByAPI', () => {
       //Submit login form
       cy.request({
         method: 'POST',
-        url: '/web/login',
+        url: 'https://erptest.bajratechnologies.com/web/login',
         form: true,
         body: {
           csrf_token: csrfToken,
