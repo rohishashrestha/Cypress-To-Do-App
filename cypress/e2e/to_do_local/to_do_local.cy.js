@@ -6,6 +6,15 @@ let taskId;
     cy.visit('/web');
   });
 
+  after(() => {
+    if (createTask.length > 0) {
+      createTask.forEach((id) => {
+        cy.deleteTask(id);
+      });
+      createTask = [];
+    }
+  });
+
   it('should land on the dashboard after successful login', () => {
     cy.get('.o_main_navbar').should('be.visible');
   });
